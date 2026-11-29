@@ -20,11 +20,12 @@ __pycache__/
 *.so
 .pytest_cache/
 
-# Production builds
+# Build & Analysis outputs
 dist
 build
 .next/
 out/
+graphify-out/
 
 # IDE & OS files
 .DS_Store
