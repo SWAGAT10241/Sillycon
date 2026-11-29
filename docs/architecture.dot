@@ -1,0 +1,58 @@
+digraph GridSyncEV {
+    graph [rankdir=TB, bgcolor="#0B0F19", fontcolor="#F3F4F6", fontname="Helvetica", nodesep=0.5, ranksep=0.8];
+    node [shape=box, style="filled,rounded", fontname="Helvetica", fontcolor="#FFFFFF", margin="0.2,0.1"];
+    edge [color="#6B7280", fontname="Helvetica", fontcolor="#9CA3AF", fontsize=10];
+
+    subgraph cluster_grid {
+        label = "1. Electrical Feeder & Substation";
+        style = "dashed";
+        color = "#374151";
+        fontcolor = "#9CA3AF";
+        
+        Transformer [label="11 kV / 415 V Transformer\n(500 kVA / 450 kW)", fillcolor="#1E293B", color="#3B82F6"];
+        SmartMeter [label="Building Smart Meter\n(Base Domestic Load: 6-10 PM)", fillcolor="#1E293B", color="#3B82F6"];
+        Transformer -> SmartMeter [label="LT Bus (415V)"];
+    }
+
+    subgraph cluster_fleet {
+        label = "2. EV Fleet & Chargers";
+        style = "dashed";
+        color = "#374151";
+        fontcolor = "#9CA3AF";
+        
+        FleetSim [label="Virtual Fleet Generator\n(20-50 EVs, SoC, Deadlines)", fillcolor="#1E293B", color="#10B981"];
+        OCPPGateway [label="OCPP 1.6J / 2.0.1 Gateway\n(Current Limits: 6A - 32A)", fillcolor="#1E293B", color="#10B981"];
+        FleetSim -> OCPPGateway [label="Connect / Charge Requests"];
+    }
+
+    subgraph cluster_engine {
+        label = "3. Coordination & Intelligence Engine";
+        style = "dashed";
+        color = "#374151";
+        fontcolor = "#9CA3AF";
+        
+        Predictor [label="Tier 1: Baseline Forecaster\n(TabPFN-v2 / Gradient Boost)", fillcolor="#312E81", color="#6366F1"];
+        Optimizer [label="Tier 2: DLM Optimizer\n(UI-EDF Water-Filling Solver)", fillcolor="#312E81", color="#6366F1"];
+        Dispatcher [label="Tier 3: Agentic Dispatcher\n(Gemini / Claude / Copilot)", fillcolor="#312E81", color="#6366F1"];
+        
+        SmartMeter -> Predictor [label="Historical Profiles"];
+        Predictor -> Optimizer [label="Available Headroom"];
+        OCPPGateway -> Optimizer [label="Active Sessions"];
+        Optimizer -> OCPPGateway [label="Dynamic Current Modulation (6-32A)"];
+        Optimizer -> Dispatcher [label="Overload / Phase Alerts"];
+    }
+
+    subgraph cluster_ui {
+        label = "4. Presentation & Analytics (Next.js 16)";
+        style = "dashed";
+        color = "#374151";
+        fontcolor = "#9CA3AF";
+        
+        Commander [label="Facility Commander\n(Live 3-Phase Gauges & Breaker)", fillcolor="#831843", color="#EC4899"];
+        ResidentPortal [label="Resident Portal\n(Target SoC & Cost Savings)", fillcolor="#831843", color="#EC4899"];
+        
+        Optimizer -> Commander [label="WebSocket Telemetry (1s)"];
+        Dispatcher -> Commander [label="DISCOM Work Orders"];
+        Optimizer -> ResidentPortal [label="Session Status"];
+    }
+}

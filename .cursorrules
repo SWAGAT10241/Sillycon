@@ -1,0 +1,20 @@
+# GridSync-EV Cursor Rules
+
+You are working on GridSync-EV (TX-ELE-03), an EV charging load coordination system designed for residential apartments and IT parks in Bhubaneswar.
+
+## Tech Stack
+- Frontend: Next.js 16 (App Router), React 19, Tailwind CSS v4, Lucide Icons, Recharts
+- Backend: Node.js (Express 5) / Python (FastAPI)
+- Optimization & ML: TabPFN-v2, Scikit-Learn, SciPy Optimize (Constrained Water-Filling)
+- AI Agent Dispatcher: Multi-LLM provider adapter (Gemini, Claude, OpenAI, Ollama)
+
+## Electrical Safety Guardrails (Strict Enforcement)
+- Current Bounds: Allowed values are only 0A OR integers from 6A to 32A (IEC 61851-1 / OCPP standard). Never output 1A-5A.
+- Transformer Safety: Peak aggregate load cannot exceed 95% of transformer kVA rating.
+- Phase Imbalance: Maximum delta across R, Y, B phases must stay under 20%.
+- Hardware Priority: Software commands can never override hardware protective relays (MCCB/ELCB).
+
+## Repository Patterns
+- Strict TypeScript types for all telemetry frames and EV session models.
+- Modular decoupled architecture: Keep simulation separate from coordination engine and UI.
+- Deterministic data fixtures for simulation testing.
