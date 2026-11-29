@@ -4,6 +4,52 @@
 **Target Domain:** Smart Grid Infrastructure & Residential / IT Park Microgrids (Bhubaneswar Urban Clusters)  
 **Disciplines:** Electrical Engineering, Data Science & Optimization, Full-Stack Software Engineering  
 
+[![CI Pipeline](https://github.com/SWAGAT10241/Sillycon/actions/workflows/ci.yml/badge.svg)](https://github.com/SWAGAT10241/Sillycon/actions/workflows/ci.yml)
+[![Security Scan](https://github.com/SWAGAT10241/Sillycon/actions/workflows/security.yml/badge.svg)](https://github.com/SWAGAT10241/Sillycon/actions/workflows/security.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Python 3.11+](https://img.shields.io/badge/Python-3.11+-3776AB?logo=python&logoColor=white)](https://python.org)
+[![Next.js 16](https://img.shields.io/badge/Next.js-16.4.3-black?logo=next.js)](https://nextjs.org)
+[![React 19](https://img.shields.io/badge/React-19.3.0-61DAFB?logo=react&logoColor=black)](https://react.dev)
+[![Tailwind CSS v4](https://img.shields.io/badge/Tailwind-v4.0-38B2AC?logo=tailwind-css&logoColor=white)](https://tailwindcss.com)
+
+---
+
+## 📚 Repository Quick Links & Documentation
+
+* 🧠 **[AI Architecture (AI.md)](AI.md)**: Tabular load forecaster, Dynamic Load Management (DLM) formulation, and Agentic Dispatcher.
+* 🤖 **[Universal Multi-Agent Guide (AGENTS.md)](AGENTS.md)**: Supervisor, Telemetry, Optimizer, and Dispatcher roles with strict electrical guardrails.
+* 💬 **[Claude Code Config (CLAUDE.md)](CLAUDE.md)**: Anthropic Claude Code specific setup, dev commands, and boundary tests.
+* ⚡ **[OpenAI / Codex Rules (CODEX.md)](CODEX.md)**: GPT-4o / o3-mini execution rules.
+* 🎯 **[Cursor Rules (.cursorrules)](.cursorrules)**: Cursor IDE configuration.
+* 🤝 **[Contributing Guidelines (CONTRIBUTING.md)](CONTRIBUTING.md)**: Developer workflow and PR verification.
+* 🛡️ **[Security Policy (SECURITY.md)](SECURITY.md)**: Vulnerability disclosure and telemetry protections.
+* 🗺️ **[System Architecture (docs/architecture.dot)](docs/architecture.dot)**: Graphviz system topology.
+
+---
+
+## 🚀 Quickstart Guide
+
+### 1. Python Optimization Core & Simulator
+```bash
+# Setup virtual environment
+python3 -m venv venv
+source venv/bin/activate
+pip install -r requirements.txt
+
+# Run unit tests
+python3 -m unittest discover tests
+```
+
+### 2. Next.js 16 Presentation Dashboard
+```bash
+# Install dependencies
+npm install
+
+# Start development server
+npm run dev
+# Open http://localhost:3000
+```
+
 ---
 
 ## 1. Executive Summary & Problem Formulation
