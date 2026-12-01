@@ -1,5 +1,5 @@
-# GridSync-EV Python Requirements (Latest Secure Versions)
-tabpfn>=2.0.0
+# GridSync-EV Python Requirements
+tabpfn>=10.2.0
 scikit-learn>=1.4.0
 scipy>=1.18.1
 numpy>=2.5.5
